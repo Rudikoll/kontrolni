@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Контрольна робота за І семестр (дистанційно) · 6 клас</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1512);--paper:light-dark(#ffffff,#13201a);--ink:light-dark(#0b0b10,#e8f2ec);
+--muted:light-dark(#5b6168,#9fb3a8);--line:light-dark(#dfe3e6,#2a3a32);--soft:light-dark(#eafaf2,#173126);
+--acc:light-dark(#00a862,#3fd394);--accInk:light-dark(#ffffff,#06140d);--warn:light-dark(#b45309,#f6ad55);--warnBg:light-dark(#fff4e5,#3a2a12);
+--code:light-dark(#f3f5f4,#0b1712)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(16px,4vw) 48px}
+header.top{background:var(--acc);color:var(--accInk);padding:28px max(16px,4vw) 24px}
+header.top .in{max-width:760px;margin:0 auto}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.1;margin:0 0 6px;text-wrap:balance;font-weight:700}
+.sub{margin:0;opacity:.92}
+h2{font-size:20px;margin:32px 0 4px}
+.note{color:var(--muted);font-size:14px;margin:0 0 12px}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em;background:var(--code);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+pre{font:14px/1.5 "JetBrains Mono",ui-monospace,monospace;background:var(--code);border:1px solid var(--line);padding:12px 14px;border-radius:10px;overflow-x:auto;margin:0 0 10px;white-space:pre}
+table.dt{border-collapse:collapse;margin:8px 0 10px;font-size:15px}
+table.dt th,table.dt td{border:1px solid var(--line);padding:4px 12px;text-align:left}
+table.dt th{background:var(--code)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;margin:12px 0}
+.card.miss{border-color:var(--warn);background:var(--warnBg)}
+.qn{font-weight:700;margin-right:6px}
+.qt{margin:0 0 10px}
+label.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer;min-height:44px}
+label.opt:hover{border-color:var(--acc)}
+label.opt input{margin-top:4px;width:18px;height:18px;flex:none;accent-color:var(--acc)}
+label.opt.on{border-color:var(--acc);background:var(--soft)}
+.field{display:grid;gap:6px;margin:12px 0}
+.field span{font-weight:600}
+input[type=text],select{font:16px Inter,system-ui,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);min-height:44px;width:100%}
+input[type=text]:focus,select:focus,button:focus-visible,label.opt:focus-within{outline:3px solid color-mix(in srgb,var(--acc) 45%,transparent);outline-offset:2px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:10px;align-items:center;margin:8px 0}
+.keys{margin:0 0 10px;padding:10px 12px;background:var(--code);border-radius:10px}
+.keys div{margin:2px 0}
+button{font:600 16px Inter,system-ui,sans-serif;min-height:48px;padding:10px 18px;border-radius:12px;border:0;cursor:pointer;background:var(--acc);color:var(--accInk)}
+a.btn{display:inline-flex;align-items:center;font:600 18px Inter,system-ui,sans-serif;min-height:52px;padding:12px 24px;border-radius:12px;background:var(--acc);color:var(--accInk);text-decoration:none}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .in{max-width:760px;margin:0 auto;padding:10px max(16px,4vw);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.prog{flex:1 1 200px;height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+@media(prefers-reduced-motion:reduce){.prog i{transition:none}}
+.stat{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.err{color:var(--warn);font-weight:600;min-height:1.4em;margin:6px 0 0}
+.panel{border:2px solid var(--warn);background:var(--warnBg);border-radius:14px;padding:16px;margin:16px 0}
+.levels{border:1px solid var(--line);border-radius:14px;padding:6px 16px;margin:16px 0}
+.levels div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.levels div:last-child{border-bottom:0}
+textarea{width:100%;min-height:140px;font:14px/1.4 "JetBrains Mono",monospace;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--code);color:var(--ink);word-break:break-all}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+ol.steps{padding-left:22px}ol.steps li{margin:6px 0}
+.foot{border-top:1px solid var(--line);margin-top:36px;padding-top:16px;color:var(--muted);font-size:14px}
+.hide{display:none!important}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 96px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <h1>Контрольна робота за І семестр (дистанційно)</h1>
+  <p class="sub">Інформатика, 6 клас · Цифрові пристрої, презентації, текстові документи, графіка, моделювання, електронні таблиці · 38 завдань, 12 балів</p>
+</div></header>
+
+<div id="bar" class="bar hide"><div class="in">
+  <div class="prog" aria-hidden="true"><i id="pbar"></i></div>
+  <span class="stat" id="pcount">0 / 38</span>
+  <span class="stat" id="ptime">00:00</span>
+</div></div>
+
+<main class="wrap">
+  <section id="start">
+    <h2>Перед початком</h2>
+    <p class="note"><b>На роботу дається 45 хвилин.</b> Коли час вийде, робота завершиться сама. Пишіть самостійно, без підручника й підказок.</p>
+    <p class="note">Робота має чотири рівні складності. Відповідайте на всі завдання — за кожне можна отримати бали.</p>
+    <div class="levels">
+      <div><span><b>І рівень</b> · 12 завдань, одна правильна відповідь</span><span>по 0,25 б</span></div>
+      <div><span><b>ІІ рівень</b> · 12 завдань, одна правильна відповідь</span><span>по 0,25 б</span></div>
+      <div><span><b>ІІІ рівень</b> · 8 завдань: кілька відповідей, відповідність, порядок</span><span>по 0,375 б</span></div>
+      <div><span><b>IV рівень</b> · 6 завдань, запишіть відповідь</span><span>по 0,5 б</span></div>
+    </div>
+    <form id="sform" novalidate>
+      <label class="field"><span>Прізвище</span><input type="text" id="f" autocomplete="family-name"></label>
+      <label class="field"><span>Ім’я</span><input type="text" id="n" autocomplete="given-name"></label>
+      <label class="field"><span>Клас</span><input type="text" id="c" placeholder="наприклад, 6-А"></label>
+      <p class="err" id="serr"></p>
+      <button type="submit">Почати контрольну роботу</button>
+    </form>
+  </section>
+
+  <section id="test" class="hide">
+    <p class="note" id="who"></p>
+    <div id="qs"></div>
+    <div id="warn" class="panel hide">
+      <p style="margin:0 0 8px"><b id="wtxt"></b></p>
+      <p class="note" style="margin:0">Завдання без відповіді підсвічено. Можна повернутися й доповнити або завершити так.</p>
+      <div class="actions"><button type="button" id="back" class="ghost">Повернутися до завдань</button><button type="button" id="force">Усе одно завершити</button></div>
+    </div>
+    <div class="actions"><button type="button" id="fin">Завершити роботу</button></div>
+  </section>
+
+  <section id="done" class="hide">
+    <h2>Роботу завершено — здайте її вчителю</h2>
+    <div id="viaForm">
+      <p>Натисніть кнопку нижче. Відкриється форма з уже вставленим кодом — у ній натисніть <b>«Надіслати»</b>.</p>
+      <div class="actions"><a id="sendLink" class="btn" href="#" target="_blank" rel="noopener">📤 Здати вчителю</a></div>
+      <p class="note" id="smsg"></p>
+    </div>
+    <div id="manual" class="panel">
+      <p style="margin:0 0 8px"><b id="mtitle">Як здати роботу:</b></p>
+      <ol class="steps" style="margin:0">
+        <li>Натисніть «Скопіювати код».</li>
+        <li>Надішліть код листом на пошту вчителя: <b>Rudikoll1982@gmail.com</b> (тема — ваше прізвище і клас).</li>
+      </ol>
+    </div>
+    <p class="note" style="margin-top:16px">Ваш код відповідей:</p>
+    <textarea id="code" readonly aria-label="Код відповідей"></textarea>
+    <div class="actions"><button type="button" id="copy" class="ghost">Скопіювати код</button></div>
+    <p class="note" id="cmsg"></p>
+  </section>
+
+  <div class="foot">
+    <p style="margin:0 0 8px">Якщо сторінку випадково закрили — відкрийте її знову: відповіді збережено на цьому пристрої, а час продовжує йти.</p>
+    <button type="button" class="ghost" id="newst">Новий учень на цьому пристрої</button>
+    <div id="nconf" class="panel hide">
+      <p style="margin:0 0 8px"><b>Почати роботу заново?</b> Відповіді попереднього учня на цьому комп’ютері буде стерто.</p>
+      <div class="actions"><button type="button" class="ghost" id="nno">Скасувати</button><button type="button" id="nyes">Так, новий учень</button></div>
+    </div>
+  </div>
+</main>
+
+<script>
+{
+const DATA = [{"id": "1", "p": 1, "t": "one", "q": "Який із пристроїв призначений для <b>виведення</b> даних?", "o": ["клавіатура", "миша", "сканер", "монітор"]}, {"id": "2", "p": 1, "t": "one", "q": "Який із пристроїв призначений для <b>введення</b> даних?", "o": ["навушники", "проєктор", "принтер", "мікрофон"]}, {"id": "3", "p": 1, "t": "one", "q": "Який пристрій призначений для <b>зберігання</b> даних?", "o": ["флешка", "колонки", "монітор", "миша"]}, {"id": "4", "p": 1, "t": "one", "q": "Як називають ефекти, що застосовують до слайда під час його появи на екрані?", "o": ["теми оформлення", "макети слайда", "ефекти виділення", "ефекти появи слайдів (переходи)"]}, {"id": "5", "p": 1, "t": "one", "q": "Який список доречно використати для запису порядку дій, де важлива послідовність?", "o": ["будь-який — різниці немає", "маркований", "нумерований", "таблицю замість списку"]}, {"id": "6", "p": 1, "t": "one", "q": "Як називається перетин рядка й стовпця таблиці?", "o": ["клітинка", "абзац", "межа", "рамка"]}, {"id": "7", "p": 1, "t": "one", "q": "Зображення, що складається з окремих точок (пікселів), — це:", "o": ["растрове зображення", "SmartArt", "текстовий документ", "векторне зображення"]}, {"id": "8", "p": 1, "t": "one", "q": "Krita — це:", "o": ["текстовий процесор", "браузер", "табличний процесор", "графічний редактор"]}, {"id": "9", "p": 1, "t": "one", "q": "Модель — це:", "o": ["спрощене подання об’єкта, що відображає його істотні властивості", "назва програми для презентацій", "будь-який малюнок", "точна копія об’єкта в усіх подробицях"]}, {"id": "10", "p": 1, "t": "one", "q": "Яка адреса клітинки, що стоїть у стовпці C і рядку 5?", "o": ["C5", "5:C", "5C", "C:5"]}, {"id": "11", "p": 1, "t": "one", "q": "З якого знака починається формула в електронній таблиці?", "o": [":", "+", "=", "#"]}, {"id": "12", "p": 1, "t": "one", "q": "Яка діаграма найкраще показує частини одного цілого (наприклад, частки витрат родини)?", "o": ["кругова", "гістограма", "лінійна (графік)", "точкова"]}, {"id": "13", "p": 2, "t": "one", "q": "Як у таблиці текстового документа перейти до наступної клітинки?", "o": ["клавішею Esc", "клавішею Delete", "клавішею Tab", "клавішею F1"]}, {"id": "14", "p": 2, "t": "one", "q": "Для чого використовують область анімації в редакторі презентацій?", "o": ["щоб змінювати порядок і параметри ефектів анімації", "щоб додати новий слайд", "щоб зберегти презентацію", "щоб змінити тему оформлення"]}, {"id": "15", "p": 2, "t": "one", "q": "Що станеться з якістю <b>векторного</b> зображення, якщо його сильно збільшити?", "o": ["зображення стане чорно-білим", "з’являться «сходинки» з пікселів", "якість не погіршиться", "зображення зникне"]}, {"id": "16", "p": 2, "t": "one", "q": "Для чого у векторній графіці використовують криві Безьє?", "o": ["щоб заливати область кольором", "щоб змінити розмір полотна", "щоб стерти частину малюнка", "щоб будувати плавні криві лінії"]}, {"id": "17", "p": 2, "t": "one", "q": "Для чого в текстовому документі використовують об’єкти SmartArt?", "o": ["щоб перевірити орфографію", "щоб вставити формулу", "щоб пронумерувати сторінки", "щоб наочно подати схему: процес, ієрархію, цикл"]}, {"id": "18", "p": 2, "t": "one", "q": "Гіпотеза — це:", "o": ["результат експерименту", "доведений факт", "припущення, яке потрібно перевірити", "вид діаграми"]}, {"id": "19", "p": 2, "t": "one", "q": "Яка математична модель відповідає задачі: «Скільки коштують 3 зошити по 18 грн і 2 ручки по 12 грн?»", "o": ["(3 + 18) · (2 + 12)", "3 + 18 + 2 + 12", "18 · 12 + 3 · 2", "3 · 18 + 2 · 12"]}, {"id": "20", "p": 2, "t": "one", "q": "У клітинці D2 записано формулу <code>=B2*C2</code>. Її скопіювали в клітинку D3. Яка формула буде в D3?", "o": ["=B2*C2", "=B3*C3", "=C3*D3", "=B3*C2"]}, {"id": "21", "p": 2, "t": "one", "q": "Яка функція обчислює середнє значення?", "o": ["SUM", "AVERAGE", "MIN", "MAX"]}, {"id": "22", "p": 2, "t": "one", "q": "Що обчислить формула <code>=MAX(A1:A5)</code>?", "o": ["найменше число в клітинках A1–A5", "суму чисел у клітинках A1–A5", "кількість клітинок A1–A5", "найбільше число в клітинках A1–A5"]}, {"id": "23", "p": 2, "t": "one", "q": "Який із форматів — це формат текстового документа?", "o": [".png", ".xlsx", ".docx", ".pptx"]}, {"id": "24", "p": 2, "t": "one", "q": "Що таке віртуальна лабораторія?", "o": ["кабінет хімії в школі", "папка з файлами на диску", "програма чи сайт, де проводять експерименти з моделями на комп’ютері", "вид комп’ютерної презентації"]}, {"id": "25", "p": 3, "t": "many", "q": "Оберіть <b>усі растрові</b> формати графічних файлів.", "o": ["BMP", "PNG", "JPEG", "SVG"]}, {"id": "26", "p": 3, "t": "many", "q": "Оберіть <b>усі групи ефектів анімації</b> об’єктів у редакторі презентацій.", "o": ["Вхід", "Вихід", "Вирівнювання", "Виділення"]}, {"id": "27", "p": 3, "t": "match", "q": "Установіть відповідність між пристроєм і його призначенням.", "l": ["Клавіатура", "Принтер", "Жорсткий диск", "Wi-Fi роутер"], "r": ["передавання даних", "виведення даних", "зберігання даних", "введення даних"]}, {"id": "28", "p": 3, "t": "match", "q": "Установіть відповідність між функцією і тим, що вона обчислює.", "l": ["SUM", "MIN", "MAX", "AVERAGE"], "r": ["найбільше значення", "найменше значення", "середнє значення", "суму"]}, {"id": "29", "p": 3, "t": "order", "q": "Розташуйте етапи створення комп’ютерної презентації в правильному порядку.", "i": ["Створити слайди й додати на них об’єкти", "Визначити тему й мету презентації", "Налаштувати показ і переглянути презентацію", "Скласти план слайдів"]}, {"id": "30", "p": 3, "t": "order", "q": "Розташуйте етапи дослідження в правильному порядку.", "i": ["Зробити висновок", "Сформулювати гіпотезу", "Провести експеримент", "Побудувати модель"]}, {"id": "31", "p": 3, "t": "many", "q": "Які властивості таблиці можна змінити в текстовому документі? Оберіть усі правильні.", "o": ["частоту кадрів", "ширину стовпців", "заливку клітинок", "межі клітинок"]}, {"id": "32", "p": 3, "t": "match", "q": "Установіть відповідність між моделлю та її видом.", "l": ["Глобус", "Формула S = a · b", "Розклад уроків", "План школи"], "r": ["таблична", "графічна", "предметна (матеріальна)", "математична"]}, {"id": "33", "p": 4, "t": "text", "q": "У клітинках A1, A2, A3, A4 записано числа 5, 8, 2, 7. Яке значення обчислить формула <code>=SUM(A1:A4)</code>?"}, {"id": "34", "p": 4, "t": "text", "q": "У клітинках A1, A2, A3, A4 записано числа 5, 8, 2, 7. Яке значення обчислить формула <code>=AVERAGE(A1:A4)</code>?"}, {"id": "35", "p": 4, "t": "text", "q": "У клітинках A1, A2, A3, A4 записано числа 5, 8, 2, 7. Яке значення обчислить формула <code>=MAX(A1:A4)-MIN(A1:A4)</code>?"}, {"id": "36", "p": 4, "t": "text", "q": "Таблиця в текстовому документі має 4 рядки і 5 стовпців. Скільки в ній клітинок?"}, {"id": "37", "p": 4, "t": "text", "q": "Скільки клітинок у діапазоні <code>B2:C5</code>?"}, {"id": "38", "p": 4, "t": "text", "q": "Презентація має 12 слайдів, кожен показується автоматично 5 секунд. Скільки секунд триває весь показ?"}];
+const SALT = "kr6:s1:2026-ivan-home";
+const KEY = "kr6h_state", DEV = "kr6h_dev", CNT = "kr6h_n";
+const LET = ["А","Б","В","Г","Д"], LOW = ["а","б","в","г","д"];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const ls = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}, del(k){try{localStorage.removeItem(k)}catch(e){}}};
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(a, r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function cyrb53(str, seed=0){let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0;i<str.length;i++){const ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}
+  h1=Math.imul(h1^(h1>>>16),2246822507);h1^=Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507);h2^=Math.imul(h1^(h1>>>13),3266489909);
+  return (4294967296*(2097151&h2)+(h1>>>0)).toString(36)}
+function b64u(str){const b=new TextEncoder().encode(str);let s="";b.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+
+let S = null;
+try { S = JSON.parse(ls.get(KEY) || "null"); } catch(e) { S = null; }
+function save(){ ls.set(KEY, JSON.stringify(S)); }
+let dev = ls.get(DEV); if(!dev){ dev = Math.random().toString(36).slice(2,10); ls.set(DEV, dev); }
+
+function answered(q, a){
+  if(a==null) return false;
+  if(q.t==="one") return a>=0;
+  if(q.t==="many") return a.length>0;
+  if(q.t==="match"||q.t==="order") return a.every(x=>x>=0);
+  return String(a).trim()!=="";
+}
+function emptyAns(q){ return q.t==="one"?-1 : q.t==="many"?[] : q.t==="match"?q.l.map(()=>-1) : q.t==="order"?q.i.map(()=>-1) : ""; }
+
+function build(){
+  const qs = DATA, r = rng(S.seed);
+  const parts = [["І рівень","Оберіть одну правильну відповідь (по 0,25 бала)."],["ІІ рівень","Оберіть одну правильну відповідь (по 0,25 бала)."],["ІІІ рівень","Оберіть усі правильні відповіді, установіть відповідність або порядок (по 0,375 бала)."],["IV рівень","Запишіть відповідь у поле (по 0,5 бала). Дробові числа можна писати з комою або крапкою."]];
+  let html = "", num = 0;
+  S.view = S.view || {};
+  parts.forEach((p, pi) => {
+    const inPart = qs.filter(q => q.p === pi+1);
+    if(!inPart.length) return;
+    html += `<h2>${p[0]}</h2><p class="note">${p[1]}</p>`;
+    const ord = S.view["p"+pi] || (S.view["p"+pi] = shuffle(inPart.map(q=>q.id), r));
+    ord.forEach(id => {
+      const q = qs.find(x=>x.id===id); num++;
+      const a = S.a[id];
+      let body = q.c ? `<pre>${esc(q.c)}</pre>` : "";
+      if(q.t==="one"||q.t==="many"){
+        const oo = S.view["o"+id] || (S.view["o"+id] = shuffle(q.o.map((_,i)=>i), r));
+        body += oo.map((oi, k) => { const on = q.t==="one" ? a===oi : a.includes(oi);
+          return `<label class="opt${on?" on":""}"><input type="${q.t==="one"?"radio":"checkbox"}" name="q${id}" value="${oi}" ${on?"checked":""}><span>${LOW[k]}) ${q.o[oi]}</span></label>`; }).join("");
+        if(q.t==="many") body = `<p class="note">Може бути кілька правильних відповідей.</p>` + body;
+      } else if(q.t==="match"){
+        const rr = S.view["o"+id] || (S.view["o"+id] = shuffle(q.r.map((_,i)=>i), r));
+        body += `<div class="keys">${rr.map((ri,k)=>`<div><b>${LET[k]})</b> ${q.r[ri]}</div>`).join("")}</div>` +
+          q.l.map((lt, li) => `<div class="row"><span>${li+1}) ${lt}</span><select data-i="${li}" aria-label="Відповідність для ${li+1}"><option value="-1">—</option>${rr.map((ri,k)=>`<option value="${ri}" ${a[li]===ri?"selected":""}>${LET[k]}</option>`).join("")}</select></div>`).join("");
+      } else if(q.t==="order"){
+        const io = S.view["o"+id] || (S.view["o"+id] = shuffle(q.i.map((_,i)=>i), r));
+        const n = q.i.length;
+        body += `<p class="note">Біля кожного рядка оберіть його місце: 1 — перший, ${n} — останній.</p>` + io.map(ii => `<div class="row"><span>${q.i[ii]}</span><select data-i="${ii}" aria-label="Місце рядка"><option value="-1">—</option>${q.i.map((_,j)=>j+1).map(n=>`<option value="${n}" ${a[ii]===n?"selected":""}>${n}</option>`).join("")}</select></div>`).join("");
+      } else {
+        body += `<input type="text" value="${esc(a)}" autocomplete="off" spellcheck="false" aria-label="Відповідь">`;
+      }
+      html += `<div class="card" id="card${id}"><p class="qt"><span class="qn">${num}.</span>${q.q}</p>${body}</div>`;
+    });
+  });
+  save();
+  $("qs").innerHTML = html;
+  $("who").textContent = `${S.f} ${S.n}, ${S.c}`;
+  progress();
+}
+function progress(){
+  const k = DATA.filter(q=>answered(q, S.a[q.id])).length;
+  $("pcount").textContent = `${k} / ${DATA.length}`; $("pbar").style.width = (100*k/DATA.length)+"%";
+  return k;
+}
+function onInput(e){
+  const t = e.target, card = t.closest(".card"); if(!card) return;
+  const id = card.id.slice(4), q = DATA.find(x=>x.id===id);
+  if(q.t==="one"){ S.a[id] = +t.value; card.querySelectorAll("label.opt").forEach(l=>l.classList.toggle("on", l.querySelector("input").checked)); }
+  else if(q.t==="many"){ S.a[id] = [...card.querySelectorAll("input:checked")].map(x=>+x.value).sort((x,y)=>x-y); card.querySelectorAll("label.opt").forEach(l=>l.classList.toggle("on", l.querySelector("input").checked)); }
+  else if(q.t==="match"||q.t==="order"){ S.a[id][+t.dataset.i] = +t.value; }
+  else { S.a[id] = t.value.slice(0, 200); }
+  card.classList.remove("miss"); save(); progress();
+}
+$("qs").addEventListener("change", onInput);
+$("qs").addEventListener("input", e => { if(e.target.matches("input[type=text]")) onInput(e); });
+document.addEventListener("copy", e => { if(!e.target.closest || !e.target.closest("#done")) e.preventDefault(); });
+document.addEventListener("contextmenu", e => { if(!e.target.closest("#done")) e.preventDefault(); });
+
+const LIMIT = 45*60;
+function tick(){ if(!S || S.done || !S.t0) return; const s = Math.max(0, LIMIT - Math.floor((Date.now()-S.t0)/1000)); $("ptime").textContent = "⏱ " + String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); if(s<=0) finish(); }
+setInterval(tick, 1000);
+
+function show(which){ ["start","test","done"].forEach(x=>$(x).classList.toggle("hide", x!==which)); $("bar").classList.toggle("hide", which!=="test"); window.scrollTo(0,0); }
+
+$("sform").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = $("f").value.trim(), n = $("n").value.trim(), c = $("c").value.trim();
+  if(!f || !n || !c){ $("serr").textContent = "Заповніть прізвище, ім’я і клас."; return; }
+  const cnt = (+(ls.get(CNT)||0)) + 1; ls.set(CNT, String(cnt));
+  S = { f, n, c, seed: (Math.random()*4294967296)>>>0, t0: Date.now(), a: {}, k: cnt, done: false };
+  DATA.forEach(q => S.a[q.id] = emptyAns(q));
+  build(); show("test"); tick();
+});
+
+function finish(){
+  const payload = { f:S.f, n:S.n, c:S.c, s:Math.floor(S.t0/1000), e:Math.floor(Date.now()/1000), d:dev, k:S.k, a: DATA.map(q => S.a[q.id]) };
+  const body = b64u(JSON.stringify(payload));
+  S.code = "KR6H." + body + "." + cyrb53(SALT + body);
+  S.done = true; save();
+  showDone();
+}
+const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSd72vShhH72nAXq9Wjema9XWzvNcUJ1U4bIleoksRPdip5kOQ/viewform?usp=pp_url&entry.236072680=";  // попередньо заповнене посилання Google Форми без значення в кінці (…&entry.N=)
+function showDone(){
+  $("code").value = S.code; show("done");
+  if(FORM){ $("sendLink").href = FORM + encodeURIComponent(S.code); $("viaForm").classList.remove("hide"); $("mtitle").textContent = "Якщо форма не відкрилася:"; }
+  else { $("viaForm").classList.add("hide"); $("mtitle").textContent = "Як здати роботу:"; }
+}
+$("sendLink").addEventListener("click", () => { $("smsg").textContent = "У формі, що відкрилася, натисніть «Надіслати». Після цього сторінку можна закрити."; });
+$("fin").addEventListener("click", () => {
+  const miss = DATA.filter(q => !answered(q, S.a[q.id]));
+  DATA.forEach(q => $("card"+q.id).classList.toggle("miss", miss.includes(q)));
+  if(miss.length){ $("wtxt").textContent = `Без відповіді: ${miss.length} з ${DATA.length}.`; $("warn").classList.remove("hide"); $("warn").scrollIntoView({block:"center"}); return; }
+  finish();
+});
+$("back").addEventListener("click", () => { $("warn").classList.add("hide"); const m = document.querySelector(".card.miss"); if(m) m.scrollIntoView({block:"center"}); });
+$("force").addEventListener("click", finish);
+$("copy").addEventListener("click", async () => {
+  const ta = $("code");
+  try { await navigator.clipboard.writeText(ta.value); $("cmsg").textContent = "Код скопійовано."; }
+  catch(e){ ta.focus(); ta.select(); $("cmsg").textContent = "Код виділено — натисніть Ctrl+C."; }
+});
+$("newst").addEventListener("click", () => $("nconf").classList.remove("hide"));
+$("nno").addEventListener("click", () => $("nconf").classList.add("hide"));
+$("nyes").addEventListener("click", () => { ls.del(KEY); S = null; $("nconf").classList.add("hide"); ["f","n","c"].forEach(x=>$(x).value=""); $("serr").textContent=""; show("start"); });
+
+if(S && S.done && S.code){ showDone(); }
+else if(S && S.a){ build(); show("test"); tick(); }
+else show("start");
+}
+</script>
+</body>
+</html>
