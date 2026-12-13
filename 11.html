@@ -99,6 +99,7 @@ ol.steps{padding-left:22px}ol.steps li{margin:6px 0}
 
   <section id="test" class="hide">
     <p class="note" id="who"></p>
+    <div id="awayWarn" class="panel hide" role="status"></div>
     <div id="qs"></div>
     <div id="warn" class="panel hide">
       <p style="margin:0 0 8px"><b id="wtxt"></b></p>
@@ -218,12 +219,42 @@ function onInput(e){
   else if(q.t==="many"){ S.a[id] = [...card.querySelectorAll("input:checked")].map(x=>+x.value).sort((x,y)=>x-y); card.querySelectorAll("label.opt").forEach(l=>l.classList.toggle("on", l.querySelector("input").checked)); }
   else if(q.t==="match"||q.t==="order"){ S.a[id][+t.dataset.i] = +t.value; }
   else { S.a[id] = t.value.slice(0, 200); }
+  S.ts = S.ts || {}; S.ts[id] = Math.round((Date.now()-S.t0)/1000);
   card.classList.remove("miss"); save(); progress();
 }
 $("qs").addEventListener("change", onInput);
 $("qs").addEventListener("input", e => { if(e.target.matches("input[type=text]")) onInput(e); });
-document.addEventListener("copy", e => { if(!e.target.closest || !e.target.closest("#done")) e.preventDefault(); });
-document.addEventListener("contextmenu", e => { if(!e.target.closest("#done")) e.preventDefault(); });
+const inDone = t => t && t.closest && t.closest("#done");
+["copy","cut","contextmenu","dragstart","selectstart"].forEach(ev => document.addEventListener(ev, e => {
+  if(inDone(e.target)) return;
+  if(ev==="selectstart" && e.target.matches && e.target.matches("input,textarea")) return;
+  e.preventDefault();
+}));
+document.addEventListener("keydown", e => {
+  if(inDone(e.target)) return;
+  const k = (e.key||"").toLowerCase();
+  if((e.ctrlKey||e.metaKey) && ["c","x","a","p","s","u"].includes(k)) e.preventDefault();
+  if(k==="f12" || ((e.ctrlKey||e.metaKey) && e.shiftKey && ["i","j","c"].includes(k))) e.preventDefault();
+});
+// ----- облік виходів зі сторінки, вставлень і часу відповідей
+let awayAt = 0;
+function goAway(){ if(!S || S.done || awayAt) return; awayAt = Date.now(); }
+function comeBack(){
+  if(!awayAt || !S || S.done){ awayAt = 0; return; }
+  const sec = (Date.now() - awayAt) / 1000; awayAt = 0;
+  if(sec < 2) return;
+  S.w = S.w || [0, 0]; S.w[0]++; S.w[1] += Math.round(sec); save(); showAway();
+}
+function showAway(){
+  if(!S || !S.w || !S.w[0]) return;
+  const n = S.w[0], m = Math.floor(S.w[1]/60), sc = S.w[1]%60;
+  $("awayWarn").innerHTML = `<b>⚠ Ви виходили зі сторінки ${n} раз(и) (разом ${m} хв ${sc} с).</b><br>Учитель це побачить. Не перемикайтеся на інші вкладки й програми до кінця роботи.`;
+  $("awayWarn").classList.remove("hide");
+}
+document.addEventListener("visibilitychange", () => document.hidden ? goAway() : comeBack());
+window.addEventListener("blur", goAway);
+window.addEventListener("focus", comeBack);
+document.addEventListener("paste", e => { if(!S || S.done) return; if(inDone(e.target)) return; S.ps = (S.ps||0) + 1; save(); });
 
 const LIMIT = 45*60;
 function tick(){ if(!S || S.done || !S.t0) return; const s = Math.max(0, LIMIT - Math.floor((Date.now()-S.t0)/1000)); $("ptime").textContent = "⏱ " + String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); if(s<=0) finish(); }
@@ -242,7 +273,7 @@ $("sform").addEventListener("submit", e => {
 });
 
 function finish(){
-  const payload = { f:S.f, n:S.n, c:S.c, s:Math.floor(S.t0/1000), e:Math.floor(Date.now()/1000), d:dev, k:S.k, a: DATA.map(q => S.a[q.id]) };
+  const payload = { f:S.f, n:S.n, c:S.c, s:Math.floor(S.t0/1000), e:Math.floor(Date.now()/1000), d:dev, k:S.k, a: DATA.map(q => S.a[q.id]), w: S.w || [0,0], ps: S.ps || 0, ts: DATA.map(q => (S.ts||{})[q.id] ?? -1) };
   const body = b64u(JSON.stringify(payload));
   S.code = "KR11H." + body + "." + cyrb53(SALT + body);
   S.done = true; save();
@@ -273,7 +304,7 @@ $("nno").addEventListener("click", () => $("nconf").classList.add("hide"));
 $("nyes").addEventListener("click", () => { ls.del(KEY); S = null; $("nconf").classList.add("hide"); ["f","n","c"].forEach(x=>$(x).value=""); $("serr").textContent=""; show("start"); });
 
 if(S && S.done && S.code){ showDone(); }
-else if(S && S.a){ build(); show("test"); tick(); }
+else if(S && S.a){ build(); show("test"); tick(); showAway(); }
 else show("start");
 }
 </script>
