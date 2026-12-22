@@ -197,7 +197,7 @@ function build(){
         const n = q.i.length;
         body += `<p class="note">Біля кожного рядка оберіть його місце: 1 — перший, ${n} — останній.</p>` + io.map(ii => `<div class="row"><span>${q.i[ii]}</span><select data-i="${ii}" aria-label="Місце рядка"><option value="-1">—</option>${q.i.map((_,j)=>j+1).map(n=>`<option value="${n}" ${a[ii]===n?"selected":""}>${n}</option>`).join("")}</select></div>`).join("");
       } else {
-        body += `<input type="text" value="${esc(a)}" autocomplete="off" spellcheck="false" aria-label="Відповідь">`;
+        body += `<input type="text" value="${esc(a)}" maxlength="30" autocomplete="off" spellcheck="false" aria-label="Відповідь"><p class="note" style="margin:6px 0 0">Лише відповідь — число або слово, до 30 символів.</p>`;
       }
       html += `<div class="card" id="card${id}"><p class="qt"><span class="qn">${num}.</span>${q.q}</p>${body}</div>`;
     });
@@ -218,7 +218,7 @@ function onInput(e){
   if(q.t==="one"){ S.a[id] = +t.value; card.querySelectorAll("label.opt").forEach(l=>l.classList.toggle("on", l.querySelector("input").checked)); }
   else if(q.t==="many"){ S.a[id] = [...card.querySelectorAll("input:checked")].map(x=>+x.value).sort((x,y)=>x-y); card.querySelectorAll("label.opt").forEach(l=>l.classList.toggle("on", l.querySelector("input").checked)); }
   else if(q.t==="match"||q.t==="order"){ S.a[id][+t.dataset.i] = +t.value; }
-  else { S.a[id] = t.value.slice(0, 200); }
+  else { S.a[id] = t.value.slice(0, 30); }
   S.ts = S.ts || {}; S.ts[id] = Math.round((Date.now()-S.t0)/1000);
   card.classList.remove("miss"); save(); progress();
 }
